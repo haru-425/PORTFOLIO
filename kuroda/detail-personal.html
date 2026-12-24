@@ -1,427 +1,835 @@
 <!doctype html>
 <html lang="ja">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RN8FT8RLZE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+      function gtag() {
+        dataLayer.push(arguments);
+      }
       gtag('js', new Date());
-    
       gtag('config', 'G-RN8FT8RLZE');
     </script>
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "yooq32sglr");
+
+    <!-- Microsoft Clarity -->
+    <script>
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "yooq32sglr");
     </script>
 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>黒田 大智 - 個人制作</title>
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/style_personal.css" />
     <link rel="stylesheet" href="./css/image-viewer.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
   </head>
 
   <body class="personal-detail">
     <a class="skip-link" href="#main-content">本文へスキップ</a>
-    <canvas id="bg-canvas"></canvas>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
     <header>
       <div class="header-container">
         <div class="site-logo">
           <span class="logo-main">ポートフォリオ</span>
         </div>
-        <nav>
+
+        <nav aria-label="メインメニュー">
           <a href="index.html#profile">Profile</a>
           <a href="index.html#projects" aria-current="page">個人制作</a>
           <a href="index.html#team-projects">チーム制作</a>
           <a href="index.html#skills">スキル</a>
-          <!-- <a href="index.html#tech-log">Log</a> -->
         </nav>
       </div>
     </header>
 
     <main id="main-content" class="detail-page-wrapper personal-page">
- <div class="detail-header" id="page-top">
-  <a class="back-link" href="index.html#projects">← 個人制作一覧へ</a>
-  <span class="tag">個人制作 / ゲームエンジン</span>
-  <h1 class="project-title-large">CurryEngine</h1>
-  <p class="project-tagline">試して、確かめて、すぐに改善する。</p>
-  <p class="hero-description">C++ / DirectX11で開発する自作ゲームエンジン。リフレクションによる編集・保存処理の共通化と、C# APIの自動生成に取り組んでいます。</p>
-  <div class="hero-tech" aria-label="使用技術"><span>C++</span><span>C# / .NET CoreCLR</span><span>DirectX11</span><span>PhysX</span></div>
- <nav class="technical-highlights" aria-label="注目の内部設計"><a href="#reflection"><span>設計の基盤</span><strong>C++自作リフレクション</strong><small>メタ情報の抽出からUI・保存処理へ →</small></a><a href="#csharp"><span>言語間連携</span><strong>C# APIの自動生成</strong><small>バインディングとJSONでのデータ交換 →</small></a></nav>
- </div>
- <nav class="toc-top glass-card" aria-label="ページ内目次"><span class="toc-label">CONTENTS</span><ol><li><a href="#overview"><span>01</span>基本情報</a></li><li><a href="#description"><span>02</span>目標とこだわり</a></li><li><a href="#architecture"><span>03</span>機能の全体像</a></li><li><a href="#csharp"><span>04</span>C#の内部設計</a></li><li><a href="#reflection"><span>05</span>C++自作リフレクション</a></li><li><a href="#asset-metadata"><span>06</span>アセット管理</a></li><li><a href="#implementation"><span>07</span>各種エディタ・エンジン機能</a></li><li><a href="#future"><span>08</span>今後の開発</a></li><li><a href="#presentation"><span>09</span>学内の技術発表資料</a></li></ol></nav>
- <section id="overview" class="glass-card content-section">
-            <h2><span class="section-index">01</span> 基本情報</h2>
-            <div class="detail-container">
-              <div class="detail-left">
-                <div class="video-wrapper">
-                  <iframe title="CurryEngineの紹介動画"
-                    src="https://www.youtube.com/embed/TUxpRzaZz_I"
-                    allowfullscreen>
-                  </iframe>
-                </div>
-              </div>              
-            
-              <table class="spec-table detail-right">
-                <tr>
-                  <th scope="row">作品ジャンル</th>
-                  <td> ゲームエンジン</td>
-                </tr>
-                <tr>
-                  <th scope="row">コンセプト</th>
-                  <td> ラピッドイテレーションを実現するゲームエンジン</td>
-                </tr>
-                <tr>
-                  <th scope="row">制作期間</th>
-                  <td> 2025年3月 ～ 現在</td>
-                </tr>
-                <tr>
-                  <th scope="row">制作人数</th>
-                  <td> 1人（個人制作）</td>
-                </tr>
-                <tr>
-                  <th scope="row">開発環境</th>
-                  <td> Visual Studio / C++ / C# / DirectX11</td>
-                </tr>
-              </table>
+      <div class="detail-header" id="page-top">
+        <a class="back-link" href="index.html#projects">← 個人制作一覧へ</a>
+        <span class="tag">個人制作 / ゲームエンジン</span>
+        <h1 class="project-title-large">CurryEngine</h1>
+        <p class="project-tagline">試して、確かめて、すぐに改善する。</p>
+        <p class="hero-description">C++ / DirectX11で開発する自作ゲームエンジン。リフレクションによる編集・保存処理の共通化と、C# APIの自動生成に取り組んでいます。</p>
+        <div class="hero-tech" aria-label="使用技術">
+          <span>C++</span>
+          <span>C# / .NET CoreCLR</span>
+          <span>DirectX11</span>
+          <span>PhysX</span>
+        </div>
+
+        <nav class="technical-highlights" aria-label="注目の内部設計">
+          <a href="#reflection">
+            <span>設計の基盤</span>
+            <strong>C++自作リフレクション</strong>
+            <small>メタ情報の抽出からUI・保存処理へ →</small>
+          </a>
+          <a href="#csharp">
+            <span>言語間連携</span>
+            <strong>C# APIの自動生成</strong>
+            <small>バインディングとJSONでのデータ交換 →</small>
+          </a>
+        </nav>
+      </div>
+
+      <nav class="toc-top glass-card" aria-label="ページ内目次">
+        <span class="toc-label">CONTENTS</span>
+        <ol>
+          <li><a href="#overview"><span>01</span>基本情報</a></li>
+          <li><a href="#description"><span>02</span>目標とこだわり</a></li>
+          <li><a href="#architecture"><span>03</span>機能の全体像</a></li>
+          <li><a href="#csharp"><span>04</span>C#の内部設計</a></li>
+          <li><a href="#reflection"><span>05</span>C++自作リフレクション</a></li>
+          <li><a href="#asset-metadata"><span>06</span>アセット管理</a></li>
+          <li><a href="#implementation"><span>07</span>各種エディタ・エンジン機能</a></li>
+          <li><a href="#future"><span>08</span>今後の開発</a></li>
+          <li><a href="#presentation"><span>09</span>学内の技術発表資料</a></li>
+        </ol>
+      </nav>
+
+      <section id="overview" class="glass-card content-section">
+        <h2><span class="section-index">01</span> 基本情報</h2>
+
+        <div class="detail-container">
+          <div class="detail-left">
+            <div class="video-wrapper">
+              <iframe
+                title="CurryEngineの紹介動画"
+                src="https://www.youtube.com/embed/TUxpRzaZz_I"
+                allowfullscreen
+              ></iframe>
             </div>
-          </section>
+          </div>
+          <table class="spec-table detail-right">
+            <tr>
+              <th scope="row">作品ジャンル</th>
+              <td>ゲームエンジン</td>
+            </tr>
+            <tr>
+              <th scope="row">コンセプト</th>
+              <td>ラピッドイテレーションを実現するゲームエンジン</td>
+            </tr>
+            <tr>
+              <th scope="row">制作期間</th>
+              <td>2025年3月 ～ 現在</td>
+            </tr>
+            <tr>
+              <th scope="row">制作人数</th>
+              <td>1人（個人制作）</td>
+            </tr>
+            <tr>
+              <th scope="row">開発環境</th>
+              <td>Visual Studio / C++ / C# / DirectX11</td>
+            </tr>
+          </table>
+        </div>
+      </section>
 
- <section id="description" class="glass-card content-section">
-  <h2><span class="section-index">02</span> 目標とこだわり</h2>
-  <p class="section-lead">アイデアを素早く試し、改善を繰り返せる開発環境をつくる。</p>
-  <p>変更をすぐに確認できる仕組みと各種エディタで、試行錯誤を支えます。</p>
-  <figure class="objective-diagram">
-   <img src="resources/diagram/objective.png" alt="エディタで変更し、すぐに動かして確認し、動きを見て改善する。この流れを短いサイクルで繰り返す。" width="844" height="301" loading="lazy">
-  </figure>
-  <div class="goal-grid">
-   <div><h3>変更をすぐに反映</h3><p>C#とシェーダーのホットリロードで、エンジンを再起動せずに変更を確認できます。</p><a href="#csharp">C#の実装を見る →</a></div>
-   <div><h3>視覚的に調整</h3><p>配置・描画・演出をエディタ上で編集し、制作と動作確認を繰り返しやすくしています。</p><a href="#scene-editor">エディタを見る →</a></div>
-   <div><h3>実際の制作で改善</h3><p>チーム制作でもツールを使用してもらい、メンバーのフィードバックを改善に活かしています。</p><a href="#effect">活用例を見る →</a></div>
-  </div>
-  <!-- <a href="https://github.com/Sakana00123/CurryEngine.git" class="github-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> ソースコードを見る <span class="external-note">（GitHub・別タブ）</span></a> -->
- </section>
- <section id="architecture" class="glass-card content-section">
-  <h2><span class="section-index">03</span> 機能の全体像</h2>
-  <p>C++のエンジンを基盤に、C#によるゲームロジックと、制作を支える編集機能を組み合わせています。</p>
-  <figure class="engine-map">
-   <a href="resources/diagram/engine_main.png" target="_blank" rel="noopener noreferrer"><img src="resources/diagram/engine_main.png" alt="CurryHubでプロジェクトを作成・登録し、CurryEngineを起動。エディターでシーン・素材・設定を編集・保存し、ランタイムがプロジェクトとC#のゲームコードを読み込んで実行する構成図。" width="1063" height="476" loading="lazy"></a>
-   <figcaption>ランチャー・エンジン・プロジェクトの関係（クリックで拡大）</figcaption>
-  </figure>
-  <p class="muted-note">各機能の役割をまとめた図です。ランタイムとエディタの分離は、今後の開発項目としています。</p>
- </section>
-<section id="csharp" class="glass-card content-section feature-section">
-              <h2><span class="section-index">04</span> C#スクリプトの内部設計</h2><p class="section-lead">リフレクションのメタ情報を、言語間の連携にも使う。</p>
-              
- <h3>メタ情報からエンジンAPIを自動生成</h3>
- <p>C++リフレクションで得たメタ情報を入力として、C#から利用するエンジンAPIを生成しています。C++パーサーを拡張し、連携に必要なバインディングコードも生成することで、手動でラッパーコードを記述する作業を減らしました。</p>
- <figure class="technical-diagram">
-  <figcaption>API生成の流れと、実行時のデータ受け渡し</figcaption>
-  <div class="diagram-phase">コード生成時</div>
-  <ol class="flow-steps three-steps">
-   <li><strong>C++のメタ情報</strong><p>リフレクション用に抽出した情報を再利用</p></li>
-   <li><strong>API・バインディング生成</strong><p>エンジンとの連携に必要なコードを自動生成</p></li>
-   <li><strong>C#エンジンAPI</strong><p>ゲームロジックからエンジンの機能を利用</p></li>
-  </ol>
-  <div class="diagram-phase">実行時 / プロパティデータ</div>
-  <div class="interop-flow"><div><strong>C++側</strong><span>エンジン・エディタ</span></div><div class="interop-transfer"><span aria-hidden="true">↔</span><strong>JSON文字列</strong><small>プロパティのデータを受け渡す</small></div><div><strong>C#側</strong><span>スクリプト</span></div></div>
- </figure>
- <h3>プロパティデータはJSON文字列でやり取り</h3>
- <p>C++側とC#側の間では、プロパティのデータをJSON文字列で受け渡しています。APIを生成する工程と、実行時にプロパティ値をやり取りする経路を組み合わせて、エディタとスクリプトを連携させています。</p>
- <h3>CoreCLRとホットリロードによる反復開発</h3>
- <p>エンジンはC++、変更頻度の高いゲームロジックはC#で記述します。.NET CoreCLRを組み込み、アセンブリを再読み込みすることで、エンジンを再起動せずにコードの変更を反映できるようにしました。</p>
- <div class="design-result"><h4>ビルド待ちの短縮と、連携コードの保守</h4><p>ゲームロジックのビルド時間を数分から数秒に短縮しました。さらに、メタ情報からのAPI生成によって手動のラッパー実装を減らし、エンジンの機能追加とスクリプト側の連携を効率化しています。</p></div>
- <h3>スクリプト機能のデモと実装内容</h3>
-<div class="detail-container">
-                <div class="detail-left">
-                  <div class="video-wrapper">
-                    <iframe title="C#スクリプティングのデモ動画" loading="lazy" src="https://www.youtube.com/embed/mggzrCH4DdA"
-                      allowfullscreen>
-                    </iframe>
-                  </div>
-                  <div class="image-wrapper">
-                    <img src="resources/CSharpScript.gif" alt="C#スクリプト機能のデモ" loading="lazy">
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-<li><strong class="point-label">エディタとの連携</strong>スクリプトの追加や設定、動作確認をエディタと連携して行えます。</li>
-<li><strong class="point-label">変更の反映</strong>動画ではC#のホットリロード、GIFではスクリプト機能の動作を紹介しています。</li>
-</ul>
-                </div>
-              </div>
-            </section>
+      <section id="description" class="glass-card content-section">
+        <h2><span class="section-index">02</span> 目標とこだわり</h2>
+        <p class="section-lead">アイデアを素早く試し、改善を繰り返せる開発環境をつくる。</p>
+        <p>変更をすぐに確認できる仕組みと各種エディタで、試行錯誤を支えます。</p>
 
-<section id="reflection" class="glass-card content-section technical-section">
- <h2><span class="section-index">05</span> C++自作リフレクション</h2>
- <figure class="reflection-overview">
-  <a href="resources/diagram/metadata_generated.png" target="_blank" rel="noopener noreferrer" aria-label="メタ情報から生成するファイルの全体図を拡大"><img src="resources/diagram/metadata_generated.png" alt="C++クラス定義をメタパーサーで解析し、共通のメタ情報から4種類のファイルを生成。Rigidbody.generated.hはエディタとJSON保存・復元に、Rigidbody.generated.cppはエンジンDLLの関数公開に、NativeMethods.Rigidbody.g.csはC#とDLLの接続に、Rigidbody.g.csはゲームロジックからの操作に利用する" width="1123" height="551" loading="lazy"></a>
-  <figcaption>メタ情報の抽出・ファイル生成と、それぞれの利用先（クリックで拡大）</figcaption>
- </figure>
- <p class="section-lead">クラスの情報を一度抽出し、編集UI・保存処理・API生成に活用する。</p>
- <p>Unreal Engineのリフレクションを参考に、C++のクラス名・メンバー変数の名前や型・属性を扱う仕組みを自作しました。インスペクタの表示やJSONへの保存処理を、メンバー変数を追加するたびに手書きする作業を減らすことが目的です。</p>
- <h3>外部パーサー方式を採用した理由</h3>
- <p>手動で登録用マクロを記述する方式と比較し、コンパイル前にコードを走査する外部パーサー方式を採用しました。パーサー自体の実装は必要ですが、抽出した情報をエディタだけでなく、C#との連携にも再利用できる構成にしています。</p>
- <details class="technical-details generation-examples">
- <summary>生成ファイルのコード例と呼び出し経路</summary>
- <p>C++の定義から、エディタ・保存処理用の登録情報と、C#連携用のコードを生成します。</p>
- <figure class="generation-diagram" aria-labelledby="generation-caption">
-  <figcaption id="generation-caption">Rigidbodyの定義と、メタ情報から生成する4種類のコード</figcaption>
-  <div class="generation-input">
-   <h4><span>入力 / C++のコンポーネント定義</span> Rigidbody.h</h4>
-   <p>コンポーネントの設定値と操作を定義。マクロで解析対象と属性を指定し、各コードの生成元にします。</p>
-   <a href="resources/diagram/rigidbody_h.png" target="_blank" rel="noopener noreferrer" aria-label="入力のRigidbody定義を拡大"><img src="resources/diagram/rigidbody_h.png" alt="C_REFLECTとC_PROPERTYを付けたRigidbodyのC++定義。mass、isKinematic、useGravity、useCCDの型と属性を記述" width="1364" height="247" loading="lazy"></a>
-  </div>
-  <div class="generation-parser">
-   <span class="generation-direction" aria-hidden="true">↓</span>
-   <strong>メタパーサーで解析</strong>
-   <p>クラス・継承・フィールド・属性に加え、公開メソッドの引数と戻り値も抽出</p>
-   <div class="generation-metadata"><strong>共通のメタ情報</strong><code>Rigidbody / Component / mass : float / Getter・Setter・Speed …</code></div>
-   <span class="generation-direction" aria-hidden="true">↓</span>
-   <span class="generation-output-label">以下のコードを生成</span>
-  </div>
-  <ol class="generation-outputs">
-   <li>
-    <h4><span>01 / エディタ・保存処理が使うメタ情報</span> Rigidbody.generated.h</h4><div class="generation-description"><p>クラス・プロパティを登録し、インスペクタ表示とJSON保存・復元に利用。指定したSetterを通して、物理エンジンにも変更を反映します。</p></div>
-    <a href="resources/diagram/rigidbody_reflect_h.png" target="_blank" rel="noopener noreferrer" aria-label="生成したリフレクション登録コードを拡大"><img src="resources/diagram/rigidbody_reflect_h.png" alt="REGISTER_CLASSとREGISTER_PROPERTY_WITH_CUSTOM_ACCESSORなどによるRigidbodyの登録コード。massにfloat、GetMass、SetMass、Speed属性を登録" width="1086" height="81" loading="lazy"></a>
-   </li>
-   <li>
-    <h4><span>02 / エンジンDLLの外部公開関数</span> Rigidbody.generated.cpp</h4><div class="generation-description"><p>IDからシーン内のコンポーネントを取得し、C#からの操作を実行。生成したプロパティのSet関数は、メンバーへ直接代入します。</p></div>
-    <a href="resources/diagram/rigidbody_export_cpp.png" target="_blank" rel="noopener noreferrer" aria-label="生成したC++エクスポートコードを拡大"><img src="resources/diagram/rigidbody_export_cpp.png" alt="Rigidbody_GetMassとRigidbody_SetMassなどのC++関数。objectIdからコンポーネントを取得し、メンバー変数を読み書き" width="778" height="481" loading="lazy"></a>
-   </li>
-   <li>
-    <h4><span>03 / 型変換とDLL呼び出しの宣言</span> NativeMethods.Rigidbody.g.cs</h4><div class="generation-description"><p>C++の公開関数に接続する内部宣言。型マップに基づく型の対応付けと、マーシャリング指定をまとめます。</p></div>
-    <a href="resources/diagram/rigidbody_cs_native.png" target="_blank" rel="noopener noreferrer" aria-label="生成したC#のネイティブ関数宣言を拡大"><img src="resources/diagram/rigidbody_cs_native.png" alt="NativeMethodsクラス内のLibraryImportによるRigidbody関数宣言。boolの引数や戻り値にMarshalAsを指定" width="1156" height="454" loading="lazy"></a>
-   </li>
-   <li>
-    <h4><span>04 / ゲームロジックが使うAPI</span> Rigidbody.g.cs</h4><div class="generation-description"><p>ゲームロジック向けのC# API。値を保持せず、IDを添えてNativeMethods経由でC++のコンポーネントを操作します。</p></div>
-    <a href="resources/diagram/rigidbody_cs_api.png" target="_blank" rel="noopener noreferrer" aria-label="生成したC#のRigidbody APIを拡大"><img src="resources/diagram/rigidbody_cs_api.png" alt="C#のRigidbodyクラス。mass、isKinematic、useGravityの各プロパティがNativeMethodsのGetとSetを呼び出す" width="828" height="393" loading="lazy"></a>
-   </li>
-  </ol>
-  <p class="source-note">画像をクリックで拡大。01〜04は共通のメタ情報から生成しています。</p>
- </figure>
- <figure class="technical-diagram generation-runtime">
-  <figcaption>実行時：生成したC# APIでmassを設定する経路</figcaption>
-  <ol class="flow-steps">
-   <li><span class="diagram-label">C# API</span><strong>Rigidbody.mass</strong><p>対象の<code>objectId</code>と設定値を渡す。</p></li>
-   <li><span class="diagram-label">C# / NativeMethods</span><strong>Rigidbody_SetMass</strong><p><code>LibraryImport</code>でC++の公開関数を呼ぶ。</p></li>
-   <li><span class="diagram-label">C++ / 生成した公開関数</span><strong>Rigidbody_SetMass</strong><p>シーンのキャッシュからIDに対応するコンポーネントを取得する。</p></li>
-   <li><span class="diagram-label">C++ / Rigidbody</span><strong>comp-&gt;mass = value</strong><p>メンバーへ直接代入する。属性で指定した<code>SetMass</code>は経由しない。</p></li>
-  </ol>
- </figure>
- </details>
- <h3>属性からクラスまでを保持するデータ構造</h3>
- <p>解析した情報は、ファイル・クラス・フィールド・属性の階層で管理します。属性は名前だけでなく引数も保持し、フィールドの型情報やクラスの継承情報とあわせて扱います。</p>
- <figure class="technical-diagram">
-  <figcaption>パーサー内部のメタ情報の関係</figcaption>
-  <ol class="metadata-tree">
-   <li><code>FileInfo</code><span>path / classes</span><small>ファイルのパスと、含まれるクラス</small></li>
-   <li><code>ClassInfo</code><span>name / bases / fields / reflect</span><small>クラス名・基底クラス・フィールド・リフレクション対象フラグ</small></li>
-   <li><code>FieldInfo</code><span>type / name / attributes</span><small>変数の型・名前・付与された属性</small></li>
-   <li><code>AttributeInfo</code><span>name / args</span><small>属性名と引数</small></li>
-  </ol>
- </figure>
- <div class="source-images">
-  <figure><a href="resources/reflection/field-attribute-info.png" target="_blank" rel="noopener noreferrer"><img src="resources/reflection/field-attribute-info.png" alt="AttributeInfoはnameとargs、FieldInfoはtype、name、attributesを保持するC++コード" loading="lazy" width="714" height="444"></a><figcaption>属性とフィールドの定義（クリックで拡大）</figcaption></figure>
-  <figure><a href="resources/reflection/class-file-info.png" target="_blank" rel="noopener noreferrer"><img src="resources/reflection/class-file-info.png" alt="ClassInfoはname、bases、fields、reflect、FileInfoはpathとclassesを保持するC++コード" loading="lazy" width="654" height="458"></a><figcaption>クラスとファイルの定義（クリックで拡大）</figcaption></figure>
- </div>
- <p class="source-note">出典：自身の発表資料「C++で自作リフレクション」p.8。上の図は資料の構造をもとに再構成しています。</p>
- <h3>メタ情報を利用する側の設計</h3>
- <figure class="technical-diagram">
-  <figcaption>共通のメタ情報から、それぞれの機能へ</figcaption>
-  <div class="shared-metadata"><strong>クラス・フィールド・属性のメタ情報</strong><span>変数名と型情報をコードから参照</span></div>
-  <div class="metadata-uses">
-   <div><strong>インスペクタ</strong><p>フィールドのメタ情報を使い、プロパティの編集UIを自動生成。</p><a href="#scene-editor">レベルエディタのデモへ →</a></div>
-   <div><strong>シリアライズ</strong><p>型情報を文字列で取得し、型に応じたJSONの保存処理を共通化。</p></div>
-   <div><strong>C# API生成</strong><p>C++のメタ情報からエンジンAPIと連携用コードを自動生成。</p><a href="#csharp">連携の内部設計へ →</a></div>
-  </div>
- </figure>
- <div class="design-result"><h4>実装によって減らした作業</h4><p>対応済みの型では、個々のメンバー変数に対するインスペクタ表示や保存処理を共通の仕組みに任せられます。メタ情報を複数の機能で利用することで、登録や連携コードを手作業で増やす負担を抑えています。</p></div>
-</section>
-<section id="asset-metadata" class="glass-card content-section technical-section">
- <h2><span class="section-index">06</span> アセットのメタ情報管理</h2>
- <p class="section-lead">アセットに付随する情報を、メタファイルに記録する。</p>
- <p>アセットのメタファイルには、GUID・アセット種別・インポート設定・ファイルパスを記録しています。アセット本体とは別に、識別情報や読み込み時の設定をまとめて管理する構成にしました。</p>
- <figure class="technical-diagram">
-  <figcaption>アセット本体とメタ情報の管理単位</figcaption>
-  <div class="asset-pair"><div><span class="diagram-label">アセット本体</span><strong>アセットのデータ</strong></div><span class="asset-relation">対応する<br><span aria-hidden="true">↔</span></span><div><span class="diagram-label">メタファイル</span><strong>GUID / アセット種別</strong><strong>インポート設定 / ファイルパス</strong></div></div>
- </figure>
+        <figure class="objective-diagram">
+          <img
+            src="resources/diagram/objective.png"
+            alt="エディタで変更し、すぐに動かして確認し、動きを見て改善する。この流れを短いサイクルで繰り返す。"
+            width="844"
+            height="301"
+            loading="lazy"
+          />
+        </figure>
+        <div class="goal-grid">
+          <div>
+            <h3>変更をすぐに反映</h3>
+            <p>C#とシェーダーのホットリロードで、エンジンを再起動せずに変更を確認できます。</p>
+            <a href="#csharp">C#の実装を見る →</a>
+          </div>
+          <div>
+            <h3>視覚的に調整</h3>
+            <p>配置・描画・演出をエディタ上で編集し、制作と動作確認を繰り返しやすくしています。</p>
+            <a href="#scene-editor">エディタを見る →</a>
+          </div>
+          <div>
+            <h3>実際の制作で改善</h3>
+            <p>チーム制作でもツールを使用してもらい、メンバーのフィードバックを改善に活かしています。</p>
+            <a href="#effect">活用例を見る →</a>
+          </div>
+        </div>
+      </section>
 
- <h3>メタファイルに記録する情報</h3>
- <dl class="asset-fields">
-  <div><dt>GUID</dt><dd>アセットを識別するためのID。</dd></div>
-  <div><dt>アセット種別</dt><dd>アセットがどの種類のデータかを示す情報。</dd></div>
-  <div><dt>インポート設定</dt><dd>アセットを取り込む際に使用する設定。</dd></div>
-  <div><dt>ファイルパス</dt><dd>アセットのファイルが存在する場所。</dd></div>
- </dl>
-</section>
- <section id="implementation" class="implementation-section">
-  <h2><span class="section-index">07</span> 各種エディタ・エンジン機能</h2>
-  <p>実装の目的、仕組み、改善につながった点を、デモとあわせて紹介します。</p>
-  <nav class="feature-nav" aria-label="実装内容の目次"><a href="#scene-editor">01 レベルエディタ</a><a href="#shader-editor">02 シェーダーホットリロード</a><a href="#physx">03 PhysXを用いた物理演算</a><a href="#effect">04 エフェクトエディタ</a><a href="#other">05 アニメーションタイムラインエディタ</a></nav>
-  <section id="scene-editor" class="glass-card content-section feature-section">
-              <div class="feature-heading"><span class="feature-number">01</span><div><h3>レベルエディタ</h3><p>配置からパラメータ調整まで、画面上で編集。</p></div></div>
-              <div class="detail-container">
-                <div class="detail-left">
-                  <div class="image-wrapper">
-                    <img src="resources/SceneEditor.gif" alt="シーンエディタのデモ" loading="lazy">
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-                    <li><strong class="point-label">目的</strong>オブジェクトを視覚的に配置・編集できるようにするため、レベルエディタを実装しました。
-                    </li>
-                    <li><strong class="point-label">実装</strong>オブジェクトの配置・移動・回転・スケーリングに加え、Inspectorからコンポーネントの追加やパラメータの編集ができます。
-                    </li>
-                    <li><strong class="point-label">工夫</strong>Undo/Redoや複数選択など、レベル制作で頻繁に使用する機能を実装しました。
-                      
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-<section id="shader-editor" class="glass-card content-section feature-section">
-              <div class="feature-heading"><span class="feature-number">02</span><div><h3>シェーダーホットリロード</h3><p>コードの変更を、再起動せず描画に反映。</p></div></div>
-              <div class="detail-container">
-                <div class="detail-left">
-                  <div class="image-wrapper">
-                    <img src="resources/Shader_HotReload.gif" alt="HotReload機能のデモ" loading="lazy">
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-                    <li><strong class="point-label">目的</strong>ゲームの見た目を効率的に調整できるよう、シェーダーホットリロードを実装しました。
-                    </li>
-                    <li><strong class="point-label">実装</strong>エディタ上でテクスチャの変更やシェーダーパラメータの編集を行い、描画結果をリアルタイムに確認できます。
-                    </li>
-                    <li><strong class="point-label">工夫</strong>シェーダーのホットリロードに対応しており、コードの変更をエンジンの再起動なしで反映できます。
-                    </li>
-                    <li><strong class="point-label">今後</strong>今後はマテリアルエディタへ発展させ、マテリアルの管理機能やノードベースでの編集にも対応する予定です。
-                      
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+      <section id="architecture" class="glass-card content-section">
+        <h2><span class="section-index">03</span> 機能の全体像</h2>
+        <p>C++のエンジンを基盤に、C#によるゲームロジックと、制作を支える編集機能を組み合わせています。</p>
 
-<section id="physx" class="glass-card content-section feature-section">
-              <div class="feature-heading"><span class="feature-number">03</span><div><h3>PhysXを用いた物理演算</h3><p>物理特性や当たり判定をコンポーネントで設定。</p></div></div>
-              <div class="detail-container">
-                <div class="detail-left">
-                  <div class="image-wrapper">
-                    <img src="resources/PhysX_Demo.gif" alt="PhysX機能のデモ" loading="lazy">
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-                    <li><strong class="point-label">目的</strong>ゲーム内で物理挙動や衝突判定を実現するため、物理エンジンのPhysXを導入しました。
-                    </li>
-                    <li><strong class="point-label">採用理由</strong>Unityでも採用されている実績があり、使い慣れたワークフローを参考にできることから採用しました。
-                    </li>
-                    <li><strong class="point-label">実装</strong>Rigidbodyや各種Colliderをコンポーネントとして実装し、エディタ上で物理特性や当たり判定を設定できるようにしました。
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-<section id="effect" class="glass-card content-section feature-section">
-              <div class="feature-heading"><span class="feature-number">04</span><div><h3>エフェクトエディタ</h3><p>演出をその場で調整し、チームの制作にも活用。</p></div></div>
-              <div class="detail-container">
-                <div class="detail-left">
-                  <div class="video-wrapper">
-                    <iframe title="エフェクトエディタのデモ動画" loading="lazy" src="https://www.youtube.com/embed/pJBAnBy--k8"
-                      allowfullscreen>
-                    </iframe>
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-                    <li><strong class="point-label">目的</strong>ゲーム内の演出を効率的に制作・調整するため、エフェクトエディタを実装しました。
-                    </li>
-                    <li><strong class="point-label">実装</strong>エフェクトのパラメータをリアルタイムに編集でき、設定内容をJSON形式で保存・読み込みできます。
-                    </li>
-                    <li><strong class="point-label">制作での活用</strong>チーム制作で実際に使用してもらい、メンバーからのフィードバックをもとに操作性や機能の改善に取り組んでいます。
-                    </li>
-                    <li><strong class="point-label">今後</strong>今後はカーブエディタの追加や、ヒエラルキーとの操作性の統一を進め、より直感的にエフェクトを制作できる環境を目指します。
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-<section id="other" class="glass-card content-section feature-section">
-              <div class="feature-heading"><span class="feature-number">05</span><div><h3>アニメーションタイムラインエディタ</h3><p>アニメーションに合わせて、サウンドやエフェクトなどのイベントを設定。</p></div></div>
-              <div class="detail-container">
-                <div class="detail-left">
-                  <div class="video-wrapper">
-                    <iframe title="アニメーションタイムラインエディタのデモ動画" loading="lazy" src="https://www.youtube.com/embed/DWVyiMBcG6s"
-                      allowfullscreen>
-                    </iframe>
-                  </div>
-                </div>
-                <div class="detail-right">
-                  <ul class="tech-list">
-                    <li><strong class="point-label">目的</strong>アニメーションに合わせた演出や処理のタイミングを調整できるよう、アニメーションタイムラインエディタを実装しました。
-                    </li>
-                    <li><strong class="point-label">実装</strong>各ステートのアニメーションに対して、サウンド再生・エフェクト再生・関数呼び出しのイベントをタイムライン上で設定できます。
-                    </li>
-                    <li><strong class="point-label">工夫</strong>キーを配置する際に実際のアニメーションの動きを確認できるようにし、動作に合わせてイベントの発生タイミングを調整しやすくしました。
-                    </li>
-                  </ul>
-                </div>
-              </div>
+        <figure class="engine-map">
+          <a href="resources/diagram/engine_main.png" target="_blank" rel="noopener noreferrer">
+            <img
+              src="resources/diagram/engine_main.png"
+              alt="CurryHubでプロジェクトを作成・登録し、CurryEngineを起動。エディターでシーン・素材・設定を編集・保存し、ランタイムがプロジェクトとC#のゲームコードを読み込んで実行する構成図。"
+              width="1063"
+              height="476"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>ランチャー・エンジン・プロジェクトの関係（クリックで拡大）</figcaption>
+        </figure>
+        <p class="muted-note">各機能の役割をまとめた図です。ランタイムとエディタの分離は、今後の開発項目としています。</p>
+      </section>
 
-          </section>
- </section>
- <section id="future" class="glass-card content-section">
-            <h2><span class="section-index">08</span> 今後の開発</h2>
-            <div class="future-content">
-              
-              <p>今後は、以下のことに取り組み、よりゲーム開発者が快適に制作できる環境を実現させたいと考えています。</p>
-              <ul class="tech-list">
-                <li>このエンジンを使用したゲームを制作する</li>
-                
-                <li>アセットの非同期ロード</li>
-                
-                <li>ノードベースのマテリアルエディタの実装</li>
-                
-                <li>外部ツールとの連携</li>
-              </ul>
-              
-              
+      <section id="csharp" class="glass-card content-section feature-section">
+        <h2><span class="section-index">04</span> C#スクリプトの内部設計</h2>
+        <p class="section-lead">リフレクションのメタ情報を、言語間の連携にも使う。</p>
+
+        <h3>メタ情報からエンジンAPIを自動生成</h3>
+        <p>C++リフレクションで得たメタ情報を入力として、C#から利用するエンジンAPIを生成しています。C++パーサーを拡張し、連携に必要なバインディングコードも生成することで、手動でラッパーコードを記述する作業を減らしました。</p>
+
+        <figure class="technical-diagram">
+          <figcaption>API生成の流れと、実行時のデータ受け渡し</figcaption>
+          <div class="diagram-phase">コード生成時</div>
+          <ol class="flow-steps three-steps">
+            <li>
+              <strong>C++のメタ情報</strong>
+              <p>リフレクション用に抽出した情報を再利用</p>
+            </li>
+            <li>
+              <strong>API・バインディング生成</strong>
+              <p>エンジンとの連携に必要なコードを自動生成</p>
+            </li>
+            <li>
+              <strong>C#エンジンAPI</strong>
+              <p>ゲームロジックからエンジンの機能を利用</p>
+            </li>
+          </ol>
+          <div class="diagram-phase">実行時 / プロパティデータ</div>
+          <div class="interop-flow">
+            <div>
+              <strong>C++側</strong>
+              <span>エンジン・エディタ</span>
             </div>
-          </section>
- <section id="presentation" class="glass-card content-section">
-  <h2><span class="section-index">09</span> 学内の技術発表資料</h2>
-  <h3 class="presentation-title">C++で自作リフレクション</h3>
-  <p>学内の技術発表で使用したスライドです。自作リフレクションの実装方式や、コード生成の流れを紹介しています。</p>
-  <div class="slide-viewer" role="region" aria-label="C++で自作リフレクションのスライド" tabindex="0" data-slide-viewer>
-   <div class="slide-stage">
-    <img class="slide-image" src="resources/slides/reflection/slide-01.webp" width="1920" height="1080" alt="1枚目：C++で自作リフレクション" loading="lazy" decoding="async">
-   </div>
-   <div class="slide-controls" hidden>
-    <button type="button" data-slide-prev aria-label="前のスライド" disabled>← 前へ</button>
-    <label class="slide-select-label">ページ <select data-slide-select aria-label="スライドのページを選択"></select></label>
-    <button type="button" data-slide-next aria-label="次のスライド">次へ →</button>
-    <button type="button" class="slide-fullscreen" data-slide-fullscreen aria-pressed="false">全画面表示</button>
-   </div>
-   <p class="slide-status" aria-live="polite" aria-atomic="true"></p>
-  </div>
-  <p class="slide-hint" hidden>左右の矢印キー、またはスワイプで切り替えられます。全画面表示は Esc キーでも閉じられます。</p>
-  <noscript><p>すべてのスライドを見るにはJavaScriptを有効にしてください。</p></noscript>
- </section>
- <div class="page-end"><a class="back-link" href="index.html#projects">← 個人制作一覧へ</a><a href="#page-top">ページの先頭へ ↑</a></div>
-</main>
-    <script src="js/banner.js"></script>
+            <div class="interop-transfer">
+              <span aria-hidden="true">↔</span>
+              <strong>JSON文字列</strong>
+              <small>プロパティのデータを受け渡す</small>
+            </div>
+            <div>
+              <strong>C#側</strong>
+              <span>スクリプト</span>
+            </div>
+          </div>
+        </figure>
+
+        <h3>プロパティデータはJSON文字列でやり取り</h3>
+        <p>C++側とC#側の間では、プロパティのデータをJSON文字列で受け渡しています。APIを生成する工程と、実行時にプロパティ値をやり取りする経路を組み合わせて、エディタとスクリプトを連携させています。</p>
+
+        <h3>CoreCLRとホットリロードによる反復開発</h3>
+        <p>エンジンはC++、変更頻度の高いゲームロジックはC#で記述します。.NET CoreCLRを組み込み、アセンブリを再読み込みすることで、エンジンを再起動せずにコードの変更を反映できるようにしました。</p>
+
+        <div class="design-result">
+          <h4>ビルド待ちの短縮と、連携コードの保守</h4>
+          <p>ゲームロジックのビルド時間を数分から数秒に短縮しました。さらに、メタ情報からのAPI生成によって手動のラッパー実装を減らし、エンジンの機能追加とスクリプト側の連携を効率化しています。</p>
+        </div>
+
+        <h3>スクリプト機能のデモと実装内容</h3>
+
+        <div class="detail-container">
+          <div class="detail-left">
+            <div class="video-wrapper">
+              <iframe
+                title="C#スクリプティングのデモ動画"
+                loading="lazy"
+                src="https://www.youtube.com/embed/mggzrCH4DdA"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="image-wrapper">
+              <img src="resources/CSharpScript.gif" alt="C#スクリプト機能のデモ" loading="lazy" />
+            </div>
+          </div>
+          <ul class="tech-list detail-right">
+            <li>
+              <strong class="point-label">エディタとの連携</strong>
+              スクリプトの追加や設定、動作確認をエディタと連携して行えます。
+            </li>
+            <li>
+              <strong class="point-label">変更の反映</strong>
+              動画ではC#のホットリロード、GIFではスクリプト機能の動作を紹介しています。
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reflection" class="glass-card content-section technical-section">
+        <h2><span class="section-index">05</span> C++自作リフレクション</h2>
+
+        <figure class="reflection-overview">
+          <a
+            href="resources/diagram/metadata_generated.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="メタ情報から生成するファイルの全体図を拡大"
+          >
+            <img
+              src="resources/diagram/metadata_generated.png"
+              alt="C++クラス定義をメタパーサーで解析し、共通のメタ情報から4種類のファイルを生成。Rigidbody.generated.hはエディタとJSON保存・復元に、Rigidbody.generated.cppはエンジンDLLの関数公開に、NativeMethods.Rigidbody.g.csはC#とDLLの接続に、Rigidbody.g.csはゲームロジックからの操作に利用する"
+              width="1123"
+              height="551"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>メタ情報の抽出・ファイル生成と、それぞれの利用先（クリックで拡大）</figcaption>
+        </figure>
+        <p class="section-lead">クラスの情報を一度抽出し、編集UI・保存処理・API生成に活用する。</p>
+        <p>Unreal Engineのリフレクションを参考に、C++のクラス名・メンバー変数の名前や型・属性を扱う仕組みを自作しました。インスペクタの表示やJSONへの保存処理を、メンバー変数を追加するたびに手書きする作業を減らすことが目的です。</p>
+
+        <h3>外部パーサー方式を採用した理由</h3>
+        <p>手動で登録用マクロを記述する方式と比較し、コンパイル前にコードを走査する外部パーサー方式を採用しました。パーサー自体の実装は必要ですが、抽出した情報をエディタだけでなく、C#との連携にも再利用できる構成にしています。</p>
+
+        <details class="technical-details generation-examples">
+          <summary>生成ファイルのコード例と呼び出し経路</summary>
+          <p>C++の定義から、エディタ・保存処理用の登録情報と、C#連携用のコードを生成します。</p>
+
+          <figure class="generation-diagram" aria-labelledby="generation-caption">
+            <figcaption id="generation-caption">Rigidbodyの定義と、メタ情報から生成する4種類のコード</figcaption>
+            <div class="generation-input">
+              <h4><span>入力 / C++のコンポーネント定義</span> Rigidbody.h</h4>
+              <p>コンポーネントの設定値と操作を定義。マクロで解析対象と属性を指定し、各コードの生成元にします。</p>
+              <a
+                href="resources/diagram/rigidbody_h.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="入力のRigidbody定義を拡大"
+              >
+                <img
+                  src="resources/diagram/rigidbody_h.png"
+                  alt="C_REFLECTとC_PROPERTYを付けたRigidbodyのC++定義。mass、isKinematic、useGravity、useCCDの型と属性を記述"
+                  width="1364"
+                  height="247"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <div class="generation-parser">
+              <span class="generation-direction" aria-hidden="true">↓</span>
+              <strong>メタパーサーで解析</strong>
+              <p>クラス・継承・フィールド・属性に加え、公開メソッドの引数と戻り値も抽出</p>
+              <div class="generation-metadata">
+                <strong>共通のメタ情報</strong>
+                <code>Rigidbody / Component / mass : float / Getter・Setter・Speed …</code>
+              </div>
+              <span class="generation-direction" aria-hidden="true">↓</span>
+              <span class="generation-output-label">以下のコードを生成</span>
+            </div>
+            <ol class="generation-outputs">
+              <li>
+                <h4><span>01 / エディタ・保存処理が使うメタ情報</span> Rigidbody.generated.h</h4>
+                <div class="generation-description">
+                  <p>クラス・プロパティを登録し、インスペクタ表示とJSON保存・復元に利用。指定したSetterを通して、物理エンジンにも変更を反映します。</p>
+                </div>
+                <a
+                  href="resources/diagram/rigidbody_reflect_h.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="生成したリフレクション登録コードを拡大"
+                >
+                  <img
+                    src="resources/diagram/rigidbody_reflect_h.png"
+                    alt="REGISTER_CLASSとREGISTER_PROPERTY_WITH_CUSTOM_ACCESSORなどによるRigidbodyの登録コード。massにfloat、GetMass、SetMass、Speed属性を登録"
+                    width="1086"
+                    height="81"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+              <li>
+                <h4><span>02 / エンジンDLLの外部公開関数</span> Rigidbody.generated.cpp</h4>
+                <div class="generation-description">
+                  <p>IDからシーン内のコンポーネントを取得し、C#からの操作を実行。生成したプロパティのSet関数は、メンバーへ直接代入します。</p>
+                </div>
+                <a
+                  href="resources/diagram/rigidbody_export_cpp.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="生成したC++エクスポートコードを拡大"
+                >
+                  <img
+                    src="resources/diagram/rigidbody_export_cpp.png"
+                    alt="Rigidbody_GetMassとRigidbody_SetMassなどのC++関数。objectIdからコンポーネントを取得し、メンバー変数を読み書き"
+                    width="778"
+                    height="481"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+              <li>
+                <h4><span>03 / 型変換とDLL呼び出しの宣言</span> NativeMethods.Rigidbody.g.cs</h4>
+                <div class="generation-description">
+                  <p>C++の公開関数に接続する内部宣言。型マップに基づく型の対応付けと、マーシャリング指定をまとめます。</p>
+                </div>
+                <a
+                  href="resources/diagram/rigidbody_cs_native.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="生成したC#のネイティブ関数宣言を拡大"
+                >
+                  <img
+                    src="resources/diagram/rigidbody_cs_native.png"
+                    alt="NativeMethodsクラス内のLibraryImportによるRigidbody関数宣言。boolの引数や戻り値にMarshalAsを指定"
+                    width="1156"
+                    height="454"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+              <li>
+                <h4><span>04 / ゲームロジックが使うAPI</span> Rigidbody.g.cs</h4>
+                <div class="generation-description">
+                  <p>ゲームロジック向けのC# API。値を保持せず、IDを添えてNativeMethods経由でC++のコンポーネントを操作します。</p>
+                </div>
+                <a
+                  href="resources/diagram/rigidbody_cs_api.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="生成したC#のRigidbody APIを拡大"
+                >
+                  <img
+                    src="resources/diagram/rigidbody_cs_api.png"
+                    alt="C#のRigidbodyクラス。mass、isKinematic、useGravityの各プロパティがNativeMethodsのGetとSetを呼び出す"
+                    width="828"
+                    height="393"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+            </ol>
+            <p class="source-note">画像をクリックで拡大。01〜04は共通のメタ情報から生成しています。</p>
+          </figure>
+
+          <figure class="technical-diagram generation-runtime">
+            <figcaption>実行時：生成したC# APIでmassを設定する経路</figcaption>
+            <ol class="flow-steps">
+              <li>
+                <span class="diagram-label">C# API</span>
+                <strong>Rigidbody.mass</strong>
+                <p>対象の<code>objectId</code>と設定値を渡す。</p>
+              </li>
+              <li>
+                <span class="diagram-label">C# / NativeMethods</span>
+                <strong>Rigidbody_SetMass</strong>
+                <p><code>LibraryImport</code>でC++の公開関数を呼ぶ。</p>
+              </li>
+              <li>
+                <span class="diagram-label">C++ / 生成した公開関数</span>
+                <strong>Rigidbody_SetMass</strong>
+                <p>シーンのキャッシュからIDに対応するコンポーネントを取得する。</p>
+              </li>
+              <li>
+                <span class="diagram-label">C++ / Rigidbody</span>
+                <strong>comp-&gt;mass = value</strong>
+                <p>メンバーへ直接代入する。属性で指定した<code>SetMass</code>は経由しない。</p>
+              </li>
+            </ol>
+          </figure>
+        </details>
+
+        <h3>属性からクラスまでを保持するデータ構造</h3>
+        <p>解析した情報は、ファイル・クラス・フィールド・属性の階層で管理します。属性は名前だけでなく引数も保持し、フィールドの型情報やクラスの継承情報とあわせて扱います。</p>
+
+        <figure class="technical-diagram">
+          <figcaption>パーサー内部のメタ情報の関係</figcaption>
+          <ol class="metadata-tree">
+            <li>
+              <code>FileInfo</code>
+              <span>path / classes</span>
+              <small>ファイルのパスと、含まれるクラス</small>
+            </li>
+            <li>
+              <code>ClassInfo</code>
+              <span>name / bases / fields / reflect</span>
+              <small>クラス名・基底クラス・フィールド・リフレクション対象フラグ</small>
+            </li>
+            <li>
+              <code>FieldInfo</code>
+              <span>type / name / attributes</span>
+              <small>変数の型・名前・付与された属性</small>
+            </li>
+            <li>
+              <code>AttributeInfo</code>
+              <span>name / args</span>
+              <small>属性名と引数</small>
+            </li>
+          </ol>
+        </figure>
+        <div class="source-images">
+          <figure>
+            <a
+              href="resources/reflection/field-attribute-info.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="resources/reflection/field-attribute-info.png"
+                alt="AttributeInfoはnameとargs、FieldInfoはtype、name、attributesを保持するC++コード"
+                loading="lazy"
+                width="714"
+                height="444"
+              />
+            </a>
+            <figcaption>属性とフィールドの定義（クリックで拡大）</figcaption>
+          </figure>
+
+          <figure>
+            <a
+              href="resources/reflection/class-file-info.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="resources/reflection/class-file-info.png"
+                alt="ClassInfoはname、bases、fields、reflect、FileInfoはpathとclassesを保持するC++コード"
+                loading="lazy"
+                width="654"
+                height="458"
+              />
+            </a>
+            <figcaption>クラスとファイルの定義（クリックで拡大）</figcaption>
+          </figure>
+        </div>
+        <p class="source-note">出典：自身の発表資料「C++で自作リフレクション」p.8。上の図は資料の構造をもとに再構成しています。</p>
+
+        <h3>メタ情報を利用する側の設計</h3>
+
+        <figure class="technical-diagram">
+          <figcaption>共通のメタ情報から、それぞれの機能へ</figcaption>
+          <div class="shared-metadata">
+            <strong>クラス・フィールド・属性のメタ情報</strong>
+            <span>変数名と型情報をコードから参照</span>
+          </div>
+          <div class="metadata-uses">
+            <div>
+              <strong>インスペクタ</strong>
+              <p>フィールドのメタ情報を使い、プロパティの編集UIを自動生成。</p>
+              <a href="#scene-editor">レベルエディタのデモへ →</a>
+            </div>
+            <div>
+              <strong>シリアライズ</strong>
+              <p>型情報を文字列で取得し、型に応じたJSONの保存処理を共通化。</p>
+            </div>
+            <div>
+              <strong>C# API生成</strong>
+              <p>C++のメタ情報からエンジンAPIと連携用コードを自動生成。</p>
+              <a href="#csharp">連携の内部設計へ →</a>
+            </div>
+          </div>
+        </figure>
+
+        <div class="design-result">
+          <h4>実装によって減らした作業</h4>
+          <p>対応済みの型では、個々のメンバー変数に対するインスペクタ表示や保存処理を共通の仕組みに任せられます。メタ情報を複数の機能で利用することで、登録や連携コードを手作業で増やす負担を抑えています。</p>
+        </div>
+      </section>
+
+      <section id="asset-metadata" class="glass-card content-section technical-section">
+        <h2><span class="section-index">06</span> アセットのメタ情報管理</h2>
+        <p class="section-lead">アセットに付随する情報を、メタファイルに記録する。</p>
+        <p>アセットのメタファイルには、GUID・アセット種別・インポート設定・ファイルパスを記録しています。アセット本体とは別に、識別情報や読み込み時の設定をまとめて管理する構成にしました。</p>
+
+        <figure class="technical-diagram">
+          <figcaption>アセット本体とメタ情報の管理単位</figcaption>
+          <div class="asset-pair">
+            <div>
+              <span class="diagram-label">アセット本体</span>
+              <strong>アセットのデータ</strong>
+            </div>
+            <span class="asset-relation">対応する<br /><span aria-hidden="true">↔</span></span>
+            <div>
+              <span class="diagram-label">メタファイル</span>
+              <strong>GUID / アセット種別</strong>
+              <strong>インポート設定 / ファイルパス</strong>
+            </div>
+          </div>
+        </figure>
+
+        <h3>メタファイルに記録する情報</h3>
+        <dl class="asset-fields">
+          <div>
+            <dt>GUID</dt>
+            <dd>アセットを識別するためのID。</dd>
+          </div>
+          <div>
+            <dt>アセット種別</dt>
+            <dd>アセットがどの種類のデータかを示す情報。</dd>
+          </div>
+          <div>
+            <dt>インポート設定</dt>
+            <dd>アセットを取り込む際に使用する設定。</dd>
+          </div>
+          <div>
+            <dt>ファイルパス</dt>
+            <dd>アセットのファイルが存在する場所。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="implementation" class="implementation-section">
+        <h2><span class="section-index">07</span> 各種エディタ・エンジン機能</h2>
+        <p>実装の目的、仕組み、改善につながった点を、デモとあわせて紹介します。</p>
+
+        <nav class="feature-nav" aria-label="実装内容の目次">
+          <a href="#scene-editor">01 レベルエディタ</a>
+          <a href="#shader-editor">02 シェーダーホットリロード</a>
+          <a href="#physx">03 PhysXを用いた物理演算</a>
+          <a href="#effect">04 エフェクトエディタ</a>
+          <a href="#other">05 アニメーションタイムラインエディタ</a>
+        </nav>
+
+        <section id="scene-editor" class="glass-card content-section feature-section">
+          <div class="feature-heading">
+            <span class="feature-number">01</span>
+            <div>
+              <h3>レベルエディタ</h3>
+              <p>配置からパラメータ調整まで、画面上で編集。</p>
+            </div>
+          </div>
+
+          <div class="detail-container">
+            <div class="detail-left">
+              <div class="image-wrapper">
+                <img src="resources/SceneEditor.gif" alt="シーンエディタのデモ" loading="lazy" />
+              </div>
+            </div>
+            <ul class="tech-list detail-right">
+              <li>
+                <strong class="point-label">目的</strong>
+                オブジェクトを視覚的に配置・編集できるようにするため、レベルエディタを実装しました。
+              </li>
+              <li>
+                <strong class="point-label">実装</strong>
+                オブジェクトの配置・移動・回転・スケーリングに加え、Inspectorからコンポーネントの追加やパラメータの編集ができます。
+              </li>
+              <li>
+                <strong class="point-label">工夫</strong>
+                Undo/Redoや複数選択など、レベル制作で頻繁に使用する機能を実装しました。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="shader-editor" class="glass-card content-section feature-section">
+          <div class="feature-heading">
+            <span class="feature-number">02</span>
+            <div>
+              <h3>シェーダーホットリロード</h3>
+              <p>コードの変更を、再起動せず描画に反映。</p>
+            </div>
+          </div>
+
+          <div class="detail-container">
+            <div class="detail-left">
+              <div class="image-wrapper">
+                <img src="resources/Shader_HotReload.gif" alt="HotReload機能のデモ" loading="lazy" />
+              </div>
+            </div>
+            <ul class="tech-list detail-right">
+              <li>
+                <strong class="point-label">目的</strong>
+                ゲームの見た目を効率的に調整できるよう、シェーダーホットリロードを実装しました。
+              </li>
+              <li>
+                <strong class="point-label">実装</strong>
+                エディタ上でテクスチャの変更やシェーダーパラメータの編集を行い、描画結果をリアルタイムに確認できます。
+              </li>
+              <li>
+                <strong class="point-label">工夫</strong>
+                シェーダーのホットリロードに対応しており、コードの変更をエンジンの再起動なしで反映できます。
+              </li>
+              <li>
+                <strong class="point-label">今後</strong>
+                今後はマテリアルエディタへ発展させ、マテリアルの管理機能やノードベースでの編集にも対応する予定です。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="physx" class="glass-card content-section feature-section">
+          <div class="feature-heading">
+            <span class="feature-number">03</span>
+            <div>
+              <h3>PhysXを用いた物理演算</h3>
+              <p>物理特性や当たり判定をコンポーネントで設定。</p>
+            </div>
+          </div>
+
+          <div class="detail-container">
+            <div class="detail-left">
+              <div class="image-wrapper">
+                <img src="resources/PhysX_Demo.gif" alt="PhysX機能のデモ" loading="lazy" />
+              </div>
+            </div>
+            <ul class="tech-list detail-right">
+              <li>
+                <strong class="point-label">目的</strong>
+                ゲーム内で物理挙動や衝突判定を実現するため、物理エンジンのPhysXを導入しました。
+              </li>
+              <li>
+                <strong class="point-label">採用理由</strong>
+                Unityでも採用されている実績があり、使い慣れたワークフローを参考にできることから採用しました。
+              </li>
+              <li>
+                <strong class="point-label">実装</strong>
+                Rigidbodyや各種Colliderをコンポーネントとして実装し、エディタ上で物理特性や当たり判定を設定できるようにしました。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="effect" class="glass-card content-section feature-section">
+          <div class="feature-heading">
+            <span class="feature-number">04</span>
+            <div>
+              <h3>エフェクトエディタ</h3>
+              <p>演出をその場で調整し、チームの制作にも活用。</p>
+            </div>
+          </div>
+
+          <div class="detail-container">
+            <div class="detail-left">
+              <div class="video-wrapper">
+                <iframe
+                  title="エフェクトエディタのデモ動画"
+                  loading="lazy"
+                  src="https://www.youtube.com/embed/pJBAnBy--k8"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <ul class="tech-list detail-right">
+              <li>
+                <strong class="point-label">目的</strong>
+                ゲーム内の演出を効率的に制作・調整するため、エフェクトエディタを実装しました。
+              </li>
+              <li>
+                <strong class="point-label">実装</strong>
+                エフェクトのパラメータをリアルタイムに編集でき、設定内容をJSON形式で保存・読み込みできます。
+              </li>
+              <li>
+                <strong class="point-label">制作での活用</strong>
+                チーム制作で実際に使用してもらい、メンバーからのフィードバックをもとに操作性や機能の改善に取り組んでいます。
+              </li>
+              <li>
+                <strong class="point-label">今後</strong>
+                今後はカーブエディタの追加や、ヒエラルキーとの操作性の統一を進め、より直感的にエフェクトを制作できる環境を目指します。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="other" class="glass-card content-section feature-section">
+          <div class="feature-heading">
+            <span class="feature-number">05</span>
+            <div>
+              <h3>アニメーションタイムラインエディタ</h3>
+              <p>アニメーションに合わせて、サウンドやエフェクトなどのイベントを設定。</p>
+            </div>
+          </div>
+
+          <div class="detail-container">
+            <div class="detail-left">
+              <div class="video-wrapper">
+                <iframe
+                  title="アニメーションタイムラインエディタのデモ動画"
+                  loading="lazy"
+                  src="https://www.youtube.com/embed/DWVyiMBcG6s"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <ul class="tech-list detail-right">
+              <li>
+                <strong class="point-label">目的</strong>
+                アニメーションに合わせた演出や処理のタイミングを調整できるよう、アニメーションタイムラインエディタを実装しました。
+              </li>
+              <li>
+                <strong class="point-label">実装</strong>
+                各ステートのアニメーションに対して、サウンド再生・エフェクト再生・関数呼び出しのイベントをタイムライン上で設定できます。
+              </li>
+              <li>
+                <strong class="point-label">工夫</strong>
+                キーを配置する際に実際のアニメーションの動きを確認できるようにし、動作に合わせてイベントの発生タイミングを調整しやすくしました。
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section id="future" class="glass-card content-section">
+        <h2><span class="section-index">08</span> 今後の開発</h2>
+        <p>今後は、以下のことに取り組み、よりゲーム開発者が快適に制作できる環境を実現させたいと考えています。</p>
+        <ul class="tech-list">
+          <li>このエンジンを使用したゲームを制作する</li>
+          <li>アセットの非同期ロード</li>
+          <li>ノードベースのマテリアルエディタの実装</li>
+          <li>外部ツールとの連携</li>
+        </ul>
+      </section>
+
+      <section id="presentation" class="glass-card content-section">
+        <h2><span class="section-index">09</span> 学内の技術発表資料</h2>
+
+        <h3 class="presentation-title">C++で自作リフレクション</h3>
+        <p>学内の技術発表で使用したスライドです。自作リフレクションの実装方式や、コード生成の流れを紹介しています。</p>
+        <div
+          class="slide-viewer"
+          role="region"
+          aria-label="C++で自作リフレクションのスライド"
+          tabindex="0"
+          data-slide-viewer
+        >
+          <div class="slide-stage">
+            <img
+              class="slide-image"
+              src="resources/slides/reflection/slide-01.webp"
+              width="1920"
+              height="1080"
+              alt="1枚目：C++で自作リフレクション"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="slide-controls" hidden>
+            <button type="button" data-slide-prev aria-label="前のスライド" disabled>← 前へ</button>
+            <label class="slide-select-label">ページ <select data-slide-select aria-label="スライドのページを選択"></select></label>
+            <button type="button" data-slide-next aria-label="次のスライド">次へ →</button>
+            <button
+              type="button"
+              class="slide-fullscreen"
+              data-slide-fullscreen
+              aria-pressed="false"
+            >全画面表示</button>
+          </div>
+          <p class="slide-status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="slide-hint" hidden>左右の矢印キー、またはスワイプで切り替えられます。全画面表示は Esc キーでも閉じられます。</p>
+        <noscript>
+          <p>すべてのスライドを見るにはJavaScriptを有効にしてください。</p>
+        </noscript>
+      </section>
+
+      <div class="page-end">
+        <a class="back-link" href="index.html#projects">← 個人制作一覧へ</a>
+        <a href="#page-top">ページの先頭へ ↑</a>
+      </div>
+    </main>
 
     <script src="./js/script.js"></script>
     <script src="./js/slide-viewer.js"></script>
